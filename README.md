@@ -27,7 +27,10 @@ Este proyecto implementa un **Sistema de Registro** utilizando **Programación O
 3. **Generar Gráfico de Barras**: Utiliza SFML para mostrar una ventana donde se visualiza un gráfico de barras que representa la cantidad de veces que aparece cada nombre.
 
 ## **Capturas de Pantalla**:
+
 <img width="1600" height="768" alt="image" src="https://github.com/user-attachments/assets/f22658d2-24e2-4976-8507-5ec52554a3e3" />
+
 ### **Tabla en la Consola:**
+
 <img width="568" height="410" alt="image" src="https://github.com/user-attachments/assets/6506c82f-6935-4d27-9f32-21dc01fb9fa8" />
 
