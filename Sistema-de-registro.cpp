@@ -9,37 +9,59 @@ protected:
     string nombre;
     int cantidad;
 public:
-    Registro(string _nombre, int _cantidad) : nombre(_nombre), cantidad(_cantidad) {}
-    virtual void Mostrar() = 0;
-    int obtenerCantidad() { return cantidad; }
-    string obtenerNombre() { return nombre; }
+    Registro(string, int);
+    virtual void Mostrar();
+    int obtenerCantidad();
+    string obtenerNombre();
 };
+Registro::Registro(string _nombre, int _cantidad) {
+    nombre = _nombre;
+    cantidad = _cantidad;
+};
+int Registro::obtenerCantidad() {
+    return cantidad;
+};
+string Registro::obtenerNombre() {
+    return nombre;
+};
+void Registro::Mostrar() {
+    cout << "Nombre: " << nombre << endl;
+    cout << "Cantidad: " << cantidad << endl;
+};
+
 class Persona : public Registro {
 public:
-    Persona(string _nombre, int _cantidad) : Registro(_nombre, _cantidad) {}
-    void Mostrar() override {
-        cout << "Nombre: " << nombre << "  |  Cantidad: " << cantidad << endl;
-    }
+    Persona(string, int);
+    void Mostrar() override;
 };
+Persona::Persona(string _nombre, int _cantidad) : Registro(_nombre, _cantidad) {
+};
+void Persona::Mostrar() {
+    cout << "Nombre: " << nombre << "  |  Cantidad: " << cantidad << endl;
+};
+
 class SistemaDeRegistro {
 private:
-    map < string, int > contador;
-
+    map<string, int> contador;
 public:
-    void agregarRegistro(string nombre) {
-        contador[nombre]++;
-    }
-    void mostrarRegistros() {
-        cout << "\nTabla de nombres y cantidades:\n";
-        cout << "Nombre\tCantidad\n";
-        for (auto& entry : contador) {
-            cout << entry.first << "\t" << entry.second << endl;
-        }
-    }
-    map < string, int > & obtenerContador() {
-        return contador;
+    void agregarRegistro(string);
+    void mostrarRegistros();
+    map<string, int>& obtenerContador();
+};
+void SistemaDeRegistro::agregarRegistro(string nombre) {
+    contador[nombre]++;
+};
+void SistemaDeRegistro::mostrarRegistros() {
+    cout << "\nTabla de nombres y cantidades:\n";
+    cout << "Nombre\tCantidad\n";
+    for (auto& entry : contador) {
+        cout << entry.first << "\t" << entry.second << endl;
     }
 };
+map<string, int>& SistemaDeRegistro::obtenerContador() {
+    return contador;
+};
+
 int main() {
     sf::RenderWindow window(sf::VideoMode(1000, 600), "Sistema de Registro");
     SistemaDeRegistro sistema;
